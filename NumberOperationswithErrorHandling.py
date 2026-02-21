@@ -1,7 +1,15 @@
 num1=input("enter first number: ")
 num2=input("enter second number: ")
-if(num1.isdigit() and num2.isdigit()):
-    if(int(num2)>0):
+def verify_number(user_input):
+    try:
+        # Converting to float handles:
+        # Positive (5), Negative (-5), Zero (0), and Decimals (5.5)
+        val = float(user_input)
+        return True
+    except ValueError:
+        return False
+if(verify_number(num1) and verify_number(num2)):
+    if(float(num2)>0):
         x=int(num1)
         y=int(num2)
         product=x*y
